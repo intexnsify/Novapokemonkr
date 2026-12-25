@@ -1,6 +1,7 @@
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, isFirestoreQuotaError } from './firebase';
 import { generateSafeId, getKSTDateKey } from './utils';
+import { isNonProductionPreview } from './previewMode';
 
 export type AnalyticsEventType =
   | 'page_view'
@@ -23,7 +24,7 @@ export async function trackAnalyticsEvent(
 ): Promise<void> {
   try {
     if (typeof window !== 'undefined') {
-      if (window.location.pathname.startsWith('/admin')) return;
+      if (window.location.pathname.startsWith('/admin') || isNonProductionPreview()) return;
       const conversion = extra?.targetType === 'buyback_submit_success' ? 'nova_buyback_lead' :
         eventType === 'dm_click' && ['product_dm','cart_drawer_dm'].includes(extra?.targetType || '') ? 'nova_product_inquiry' : '';
       if (conversion) {
@@ -66,7 +67,7 @@ export function trackSponsorImpressionOnce(
 ): void {
   try {
     if (typeof window === 'undefined') return;
-    if (window.location.pathname.startsWith('/admin')) return;
+    if (window.location.pathname.startsWith('/admin') || isNonProductionPreview()) return;
     const sessionKey = `nova_imp_${sponsorId}_${placement}`;
     if (window.sessionStorage.getItem(sessionKey)) return;
     window.sessionStorage.setItem(sessionKey, '1');

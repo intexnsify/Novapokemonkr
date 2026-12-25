@@ -29,7 +29,9 @@ export async function uploadBuybackPhoto(submissionId: string, file: File, index
     const safeName = `${Date.now()}_${index}_${sanitizeFileName(file.name)}`;
     const storageRef = ref(storage, `buybacks/${submissionId}/${safeName}`);
     await uploadBytes(storageRef, file, { contentType: file.type });
-    return await getDownloadURL(storageRef);
+    // The unauthenticated applicant may create, but cannot read the private object.
+    // Persist its object path; only authenticated admins resolve the photo.
+    return storageRef.fullPath;
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
     if (msg.includes('unauthorized') || msg.includes('permission') || msg.includes('403')) {

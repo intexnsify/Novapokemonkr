@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./focused.css";
 
 :root {
   /* Modern Premium TCG Store System (Public Surface) */

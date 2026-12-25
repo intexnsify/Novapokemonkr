@@ -1,1 +1,23 @@
+# Older public features are retired, not deleted from the database.
+/shop / 302
+/shop/* / 302
+/market / 302
+/market/* / 302
+/drops / 302
+/drops/* / 302
+/oripa / 302
+/oripa/* / 302
+/news / 302
+/news/* / 302
+/events / 302
+/events/* / 302
+/partners /sponsors 302
+# Existing archived admin tools continue to have their original API routes.
+/api/news/capabilities /.netlify/functions/news-capabilities 200
+/api/news/sync /.netlify/functions/news-sync 200
+/api/news/test-source /.netlify/functions/news-test-source 200
+/api/news/ai-draft /.netlify/functions/news-ai-draft 200
+/api/news/diagnose-auth /.netlify/functions/news-diagnose 200
+/api/news/fetch-feeds /.netlify/functions/news-fetch-feeds 200
+/api/media/news /.netlify/functions/news-media 200
 /* /index.html 200
