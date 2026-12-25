@@ -1,0 +1,232 @@
+/* NOVA buyback & media: restrained editorial identity, mobile-first. */
+.nova-focused { --ink:#161719; --muted:#656666; --line:#e3e1dc; --paper:#f5f4f0; --accent:#c9d6bd; background:#fff; color:var(--ink); font-family: 'Pretendard Variable','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; }
+.nova-focused *, .nova-focused *::before,.nova-focused *::after { box-sizing:border-box; }
+.nova-focused a { text-decoration:none; }
+.nova-focused a:focus-visible,.nova-focused button:focus-visible,.nova-focused input:focus-visible,.nova-focused textarea:focus-visible,.nova-focused select:focus-visible,.nova-focused summary:focus-visible { outline:2px solid #638755; outline-offset:3px; }
+.nova-container { width:min(100% - 48px, 1120px); margin-inline:auto; }
+.nova-skip { position:fixed; left:12px; top:-60px; z-index:100; background:#fff; padding:12px; color:#111; }
+.nova-skip:focus { top:12px; }
+.nova-focus-header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.97); border-bottom:1px solid var(--line); }
+.nova-nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.nova-wordmark { display:inline-flex; align-items:center; gap:10px; font-family:'Syncopate','Pretendard',sans-serif; letter-spacing:.12em; font-weight:700; font-size:21px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+.nova-logo { width:37px; height:37px; border-radius:50%; object-fit:cover; border:1px solid #ddd; }
+.nova-navlinks { display:flex; align-items:center; gap:35px; color:#575854; font-size:14px; font-weight:600; white-space:nowrap; }
+.nova-navlinks a { position:relative; display:flex; align-items:center; min-height:74px; padding-inline:2px; }
+.nova-navlinks a.is-active { color:var(--ink); }
+.nova-navlinks a.is-active::after { content:''; height:2px; position:absolute; bottom:0; left:0; right:0; background:var(--ink); }
+.nova-social-nav { display:grid; place-items:center; width:43px; height:43px; border:1px solid var(--line); border-radius:50%; color:var(--ink); }
+.nova-preview-bar,.nova-connection { background:#e8eadf; padding:8px 18px; font-size:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; color:#30342c; }
+.nova-preview-bar a,.nova-connection button { display:inline-flex;align-items:center;gap:4px;text-decoration:underline; }
+.nova-hero,.nova-media-hero { background:#17191a; color:#f9f8f3; overflow:hidden; }
+.nova-hero-grid { display:grid; grid-template-columns:1fr 1.02fr; min-height:510px; align-items:center; gap:42px; padding-block:56px; }
+.nova-hero-content { position:relative; z-index:1; }
+.nova-kicker { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:650; letter-spacing:.07em; color:#d2d8ca; margin-bottom:22px; }
+.nova-kicker span { display:inline-block; width:7px; height:7px; background:#b8c8a7; border-radius:100%; }
+.nova-hero h1,.nova-media-hero h1 { font-size:clamp(35px,4.7vw,64px); line-height:1.16; letter-spacing:-.065em; font-weight:750; margin:0; word-break:keep-all; }
+.nova-hero h1 span,.nova-media-hero h1 span { color:#bfcdb1; }
+.nova-hero-copy { margin-top:24px; line-height:1.75; font-size:16px; color:#c9cbc8; word-break:keep-all; }
+.nova-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.nova-btn { min-height:52px; padding:13px 18px; display:inline-flex; justify-content:center; align-items:center; gap:10px; font-size:15px; font-weight:700; border:1px solid transparent; border-radius:5px; cursor:pointer; line-height:1.25; transition:background-color .17s,color .17s,border-color .17s; text-align:center; }
+.nova-btn:disabled,.nova-btn.is-disabled { opacity:.45; cursor:not-allowed; }
+.nova-btn-dark { color:#fff; background:#191a1b; border-color:#191a1b; }
+.nova-btn-dark:not(:disabled):hover { background:#363b33; border-color:#363b33; }
+.nova-btn-light { color:#161719; background:#f6f4ec; border-color:#f6f4ec; }
+.nova-btn-light:hover { background:#dbe2d1; border-color:#dbe2d1; }
+.nova-btn-outline-light { color:#f3f3ef; border-color:#606560; background:transparent; }
+.nova-btn-outline-light:hover { border-color:#e0e7da; }
+.nova-btn-secondary { background:#fff; border-color:#dcded9; color:#252625; font-size:13px; min-height:45px; }
+.nova-hero-foot { display:flex; gap:7px; align-items:center; color:#b8c2b5; margin-top:18px; font-size:12px; }
+.nova-hero-visual { position:relative; overflow:hidden; border-radius:5px; min-height:365px; height:100%; background:#242726; border:1px solid #3c403e; }
+.nova-hero-photo { position:absolute; width:100%; height:100%; object-fit:cover; object-position:center; }
+.nova-photo-caption { position:absolute; bottom:0; left:0; width:100%; padding:34px 16px 15px; background:linear-gradient(transparent,rgba(0,0,0,.8)); color:#e4e6e1; text-align:right; font-size:10px; letter-spacing:.19em; }
+.nova-section { padding-block:70px; }
+.nova-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:26px; }
+.nova-overline { color:#61745b; font-weight:750; font-size:11px; letter-spacing:.14em; margin-bottom:8px; }
+.nova-section-head h2,.nova-media-grid h2,.nova-inquiry-grid h2 { font-size:clamp(25px,3vw,36px); line-height:1.28; letter-spacing:-.045em; font-weight:730; word-break:keep-all; }
+.nova-section-head p:not(.nova-overline) { color:var(--muted); font-size:15px; margin-top:7px; line-height:1.65; word-break:keep-all; }
+.nova-text-link { color:#333b2e; font-weight:700; display:inline-flex; align-items:center; gap:7px; font-size:13px; line-height:1.5; }
+.nova-text-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.nova-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.nova-category { border:1px solid var(--line); border-radius:5px; overflow:hidden; background:#fefefd; color:var(--ink); transition:border-color .2s; min-width:0; }
+.nova-category:hover { border-color:#697862; }
+.nova-category-image,.nova-category-art { width:100%; height:185px; object-fit:cover; }
+.nova-category-art { color:#cbd7bf; display:grid; place-items:center; background:#262b29; }
+.nova-category-body { display:flex; align-items:center; justify-content:space-between; padding:20px; gap:8px; min-height:94px; }
+.nova-category-body h3,.nova-step h3,.nova-service h3,.nova-campaign-body h3 { font-weight:730; font-size:19px; letter-spacing:-.035em; margin-bottom:5px; line-height:1.4; word-break:keep-all; }
+.nova-category-body p,.nova-step p:not(.nova-step-index),.nova-service p,.nova-campaign-body p:not(.nova-overline) { font-size:13px; line-height:1.6; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+.nova-category-body svg { flex-shrink:0; }
+.nova-steps { margin-top:34px; background:var(--paper); border:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); border-radius:5px; }
+.nova-step { padding:25px 22px; display:flex; gap:14px; align-items:flex-start; }
+.nova-step+.nova-step { border-left:1px solid var(--line); }
+.nova-step-icon { flex:0 0 42px; width:42px; height:42px; display:grid;place-items:center;color:#50664a;background:#e6e9e0;border-radius:50%; }
+.nova-step-index { font-size:10px; letter-spacing:.12em; font-weight:700; color:#6d766b; margin-bottom:5px; }
+.nova-step h3 { font-size:16px; }
+.nova-campaigns { padding-top:14px; }
+.nova-media-strip { background:#eeeae2; border-top:1px solid #e4e0d8; padding-block:60px; }
+.nova-media-grid,.nova-inquiry-grid { display:grid; grid-template-columns:1fr .76fr; gap:56px; align-items:center; }
+.nova-media-grid p:not(.nova-overline),.nova-inquiry-grid > div > p:not(.nova-overline) { color:#62635f; max-width:550px; font-size:15px; line-height:1.75; margin-top:15px; word-break:keep-all; }
+.nova-media-links { display:flex; align-items:flex-start; flex-direction:column; gap:14px; }
+.nova-focus-footer { border-top:1px solid var(--line); padding:35px 0 22px; background:#fff; }
+.nova-footer-inner { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.nova-footer-inner p { color:var(--muted); font-size:13px; margin-top:10px; }
+.nova-footer-links { display:flex; justify-content:flex-end; flex-wrap:wrap; align-content:flex-start; gap:12px 20px; font-size:13px; color:#555; }
+.nova-footer-links a { display:inline-flex; align-items:center; gap:3px; }
+.nova-footer-end { display:flex; justify-content:space-between; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:16px; grid-column:1/-1; color:#73736e; font-size:11px; gap:12px; }
+.nova-media-hero-grid { display:grid; grid-template-columns:1.15fr .75fr; align-items:center; gap:45px; min-height:440px; padding-block:65px; }
+.nova-media-hero .nova-btn { margin-top:25px; }
+.nova-media-profile { text-align:center; padding:30px; background:#232624; border:1px solid #464d44; border-radius:5px; }
+.nova-media-avatar { width:76px;height:76px;margin:0 auto 15px; border-radius:50%; overflow:hidden; }
+.nova-media-profile h2 { font-size:21px;font-weight:700; }
+.nova-media-profile p { font-size:14px;color:#c1c9bc;margin-top:6px; }
+.nova-media-profile-rule { height:1px;background:#464d44;margin-block:20px; }
+.nova-media-profile .nova-btn { margin-top:15px; }
+.nova-media-profile .nova-media-profile-note { font-size:11px; line-height:1.6; margin-top:17px; }
+.nova-service-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.nova-service { padding:26px 20px; border:1px solid var(--line); border-radius:5px; }
+.nova-service>svg { color:#55724c;margin-bottom:20px; }
+.nova-service h3 { font-size:17px; }
+.nova-campaign-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.nova-campaign-tile { border:1px solid var(--line); border-radius:5px; overflow:hidden; min-width:0; }
+.nova-campaign-image { height:155px; width:100%; object-fit:contain; background:#f3f3ee; padding:10px; }
+.nova-campaign-body { padding:20px; }
+.nova-campaign-body .nova-text-link { margin-top:10px; }
+.nova-inquiry-section { background:var(--paper); padding-block:65px; scroll-margin-top:95px; border-top:1px solid var(--line); }
+.nova-inquiry-grid { grid-template-columns:1fr 1.1fr; align-items:start; }
+.nova-contact-links { display:flex;flex-direction:column;gap:17px;margin-top:28px; }
+.nova-contact-links a { gap:9px; display:flex; align-items:center; font-size:14px; color:#343832; overflow-wrap:anywhere; }
+.nova-form-card { border:1px solid var(--line); border-radius:5px; background:#fff; padding:30px; display:flex;flex-direction:column; gap:12px; }
+.nova-form-card h3 { font-size:22px;font-weight:730;letter-spacing:-.035em; }
+.nova-form-card label { color:var(--ink); font-weight:650; font-size:14px; display:block; margin-top:5px; }
+.nova-form-card label>span { color:#526c49; }
+.nova-form-card label small { font-size:12px;color:var(--muted);font-weight:400; }
+.nova-form-card input:not([type=checkbox]):not([type=radio]):not([type=file]),.nova-form-card select,.nova-form-card textarea { color:#181918; background:#fafaf7; border:1px solid #dcded9; border-radius:4px; padding:12px 13px; min-width:0;width:100%; font-size:16px; min-height:47px; resize:vertical; }
+.nova-form-card input::placeholder,.nova-form-card textarea::placeholder { color:#858781; }
+.nova-form-card input:focus,.nova-form-card textarea:focus,.nova-form-card select:focus { border-color:#72846a; }
+.nova-form-card button[type=submit] { margin-top:7px; }
+.nova-form-hint { color:#6d726a; font-size:12px; line-height:1.65; display:flex; align-items:flex-start; gap:6px; word-break:keep-all; }
+.nova-form-hint svg { flex-shrink:0; margin-top:2px; }
+.nova-form-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.nova-buyback-header { background:#f4f3ef; border-bottom:1px solid var(--line); padding:30px 0 40px; }
+.nova-buyback-header h1 { font-size:clamp(29px,4vw,45px);font-weight:740;letter-spacing:-.05em;line-height:1.3; }
+.nova-buyback-header p:not(.nova-overline) { margin-top:12px;color:#65665f;line-height:1.7;font-size:15px;word-break:keep-all; }
+.nova-back { display:inline-flex;align-items:center;gap:6px;color:#64675f;font-size:13px;margin-bottom:24px; }
+.nova-buyback-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,315px);gap:29px;padding-block:35px 65px;align-items:start; }
+.nova-buyback-main { min-width:0; }
+.nova-buyback-form { gap:11px; }
+.nova-form-heading { padding-top:16px;margin-top:9px;border-top:1px solid var(--line); }
+.nova-form-heading:first-child { padding-top:0;margin-top:0;border:0; }
+.nova-form-heading h2,.nova-success h2 { font-size:22px;letter-spacing:-.035em;font-weight:730;line-height:1.4; }
+.nova-form-heading p { color:#686b64;font-size:13px;line-height:1.65;margin-top:5px;word-break:keep-all; }
+.nova-type-grid { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
+.nova-form-card .nova-type-option { display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:4px;padding:13px;cursor:pointer;min-height:50px;min-width:0;margin-top:0;font-size:14px; }
+.nova-form-card .nova-type-option.selected { border-color:#607c57;background:#edf0e9; }
+.nova-form-card .nova-type-option span { color:var(--ink); }
+.nova-type-option input { width:15px;height:15px;accent-color:#5a7853;flex-shrink:0; }
+.nova-type-option svg { margin-left:auto;color:#5b7753;flex-shrink:0; }
+.nova-dropzone { border:1.5px dashed #a8b0a3;border-radius:4px;background:#f7f8f4;position:relative;display:flex!important;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:124px;text-align:center;cursor:pointer;margin-top:0!important;color:#35442f!important; }
+.nova-dropzone>span { color:#73786f!important;font-size:12px;font-weight:400; }
+.nova-dropzone input[type=file] { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+.nova-dropzone:focus-within { outline:2px solid #638755;outline-offset:3px; }
+.nova-photo-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:9px 0; }
+.nova-photo-preview { position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f5f5f1; }
+.nova-photo-preview img { width:100%;height:100%;object-fit:cover; }
+.nova-photo-preview button { position:absolute;top:4px;right:4px;width:30px;height:30px;display:grid;place-items:center;background:rgba(0,0,0,.75);color:#fff;border-radius:4px; }
+.nova-photo-upload .nova-form-hint { margin-top:8px; }
+.nova-form-columns { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+.nova-form-columns label { margin-bottom:7px; }
+.nova-form-card .nova-consent { display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:13px;line-height:1.6;margin-top:15px; }
+.nova-consent input { width:18px;height:18px;accent-color:#55724c;flex-shrink:0;margin-top:2px; }
+.nova-consent span { color:#4d504b!important; }
+.nova-consent a { text-decoration:underline;color:#375c31; }
+.nova-honeypot { position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden; }
+.nova-form-error,.nova-form-notice { display:flex;gap:8px;align-items:flex-start;background:#fff4ed;border:1px solid #e5b9ab;color:#904334;padding:13px;border-radius:4px;font-size:13px;line-height:1.6; }
+.nova-form-error svg { flex-shrink:0; }
+.nova-form-notice { background:#eef2e8;border-color:#c9d6bf;color:#40543a;margin-bottom:14px; }
+.nova-success { padding:45px 28px;align-items:center;text-align:center;gap:20px; }
+.nova-success>svg { color:#63845a; }
+.nova-success p { color:#5f665b;font-size:15px;line-height:1.7; }
+.nova-reference { overflow-wrap:anywhere;font-size:13px!important; }
+.nova-buyback-aside { display:flex;flex-direction:column;gap:15px; }
+.nova-aside-card { border:1px solid var(--line);border-radius:5px;padding:22px;background:#fff; }
+.nova-aside-card h2 { font-size:18px;letter-spacing:-.03em;font-weight:720;margin-bottom:15px; }
+.nova-aside-card ol { list-style:none;display:flex;flex-direction:column;gap:17px; }
+.nova-aside-card li { display:flex;gap:11px;align-items:flex-start; }
+.nova-aside-card li>span { width:28px;height:28px;display:grid;place-items:center;flex-shrink:0;background:#edf0e9;color:#4d6846;border-radius:50%;font-size:13px;font-weight:700; }
+.nova-aside-card strong { font-size:14px; }
+.nova-aside-card p { color:#62675e;font-size:13px;line-height:1.65;word-break:keep-all;margin-top:4px; }
+.nova-aside-card details { border-top:1px solid var(--line);padding:13px 0; }
+.nova-aside-card details:first-of-type { border-top:none;padding-top:0; }
+.nova-aside-card details summary { font-size:13px;font-weight:650;cursor:pointer;line-height:1.5; }
+.nova-aside-card details p { margin-top:9px; }
+.nova-aside-dark { background:#292d28;border-color:#292d28;color:#f0f0ea; }
+.nova-aside-dark p { color:#d4dace; }
+.nova-aside-dark a { margin-top:13px;width:100%;font-size:13px; }
+@media(max-width:900px){
+  .nova-hero-grid { gap:26px; min-height:420px; padding-block:40px; }
+  .nova-hero-visual { min-height:330px; }
+  .nova-category-image,.nova-category-art { height:145px; }
+  .nova-category-body { padding:16px; }
+  .nova-step { padding:18px 13px; gap:10px; }
+  .nova-media-hero-grid { gap:26px; }
+  .nova-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .nova-buyback-grid { gap:17px;grid-template-columns:minmax(0,1fr) minmax(210px,270px); }
+  .nova-form-card { padding:22px; }
+}
+@media(max-width:640px){
+  .nova-container { width:calc(100% - 32px); }
+  .nova-focus-header { position:sticky; top:0; }
+  .nova-nav { min-height:60px; gap:8px; flex-wrap:wrap; padding-top:9px; justify-content:space-between; }
+  .nova-wordmark { font-size:19px; gap:7px; }
+  .nova-logo { width:30px;height:30px; }
+  .nova-social-nav { width:36px;height:36px; order:1; }
+  .nova-navlinks { width:100%; border-top:1px solid var(--line); gap:0; display:grid; grid-template-columns:repeat(3,1fr);order:2; }
+  .nova-navlinks a { justify-content:center; min-height:43px; font-size:13px; }
+  .nova-hero-grid { display:flex; flex-direction:column; gap:24px; padding-top:37px; padding-bottom:20px; min-height:auto; align-items:stretch; }
+  .nova-kicker { margin-bottom:15px; font-size:12px; }
+  .nova-hero h1,.nova-media-hero h1 { font-size:clamp(33px,9.1vw,48px); }
+  .nova-hero-copy { font-size:14px; margin-top:17px; }
+  .nova-hero-actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:21px; }
+  .nova-hero-actions .nova-btn { width:100%; min-height:49px; }
+  .nova-hero-foot { margin-top:14px; font-size:11.5px; }
+  .nova-hero-visual { min-height:0; height:auto; aspect-ratio:1.57; }
+  .nova-section { padding-block:42px; }
+  .nova-section-head { align-items:flex-start; flex-direction:column; gap:9px; margin-bottom:18px; }
+  .nova-section-head h2 { font-size:26px; }
+  .nova-section-head p:not(.nova-overline) { font-size:13px;margin-top:4px; }
+  .nova-category-grid { grid-template-columns:1fr; gap:10px; }
+  .nova-category { display:grid; grid-template-columns:112px 1fr; }
+  .nova-category-image,.nova-category-art { height:100%; min-height:105px; }
+  .nova-category-art svg { width:47px;height:47px; }
+  .nova-category-body { min-height:105px; padding:13px; }
+  .nova-category-body h3 { font-size:17px; }
+  .nova-category-body p { font-size:12px; }
+  .nova-steps { grid-template-columns:1fr; margin-top:18px; }
+  .nova-step { padding:17px; }
+  .nova-step+.nova-step { border-left:none;border-top:1px solid var(--line); }
+  .nova-campaigns { padding-top:2px; }
+  .nova-media-strip,.nova-inquiry-section { padding-block:40px; }
+  .nova-media-grid,.nova-inquiry-grid { grid-template-columns:1fr; gap:25px; }
+  .nova-media-links .nova-btn { width:100%; }
+  .nova-footer-inner { grid-template-columns:1fr; gap:24px; }
+  .nova-footer-links { justify-content:flex-start; gap:13px 17px; }
+  .nova-footer-end { font-size:11px; }
+  .nova-media-hero-grid { grid-template-columns:1fr; gap:26px; padding-block:36px 24px; min-height:0; }
+  .nova-media-hero .nova-btn-light { width:100%; margin-top:20px; }
+  .nova-media-profile { padding:22px; }
+  .nova-service-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .nova-service { padding:18px 13px; }
+  .nova-service>svg { margin-bottom:10px; }
+  .nova-service h3 { font-size:15px; }
+  .nova-service p { font-size:12px; }
+  .nova-campaign-grid { grid-template-columns:1fr; }
+  .nova-buyback-header { padding:24px 0 30px; }
+  .nova-back { margin-bottom:16px; }
+  .nova-buyback-header p:not(.nova-overline) { font-size:13px; }
+  .nova-buyback-grid { grid-template-columns:1fr; padding-block:22px 40px; }
+  .nova-form-card { padding:19px 15px; }
+  .nova-form-heading h2 { font-size:20px; }
+  .nova-form-card .nova-type-option { padding:11px; font-size:13px; }
+  .nova-form-columns { gap:8px; }
+  .nova-form-actions { grid-template-columns:1fr; }
+  .nova-photo-grid { grid-template-columns:repeat(2,1fr); }
+}

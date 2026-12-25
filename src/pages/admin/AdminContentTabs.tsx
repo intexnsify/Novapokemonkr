@@ -57,6 +57,8 @@ import {
   VisibilityState,
 } from '../../types/nova';
 import { SafeImage } from '../../components/SafeImage';
+import { PrivateBuybackPhoto } from '../../components/admin/PrivateBuybackPhoto';
+import { BuybackMargin } from '../../components/admin/BuybackMargin';
 import { NewsGalleryEditor } from '../../components/admin/NewsGalleryEditor';
 import { useAdmin } from './AdminContext';
 
@@ -649,15 +651,7 @@ export const BuybacksTab: React.FC = () => {
                   <p className="text-xs text-[#929AA6]">첨부 사진</p>
                   <div className="grid grid-cols-2 gap-2.5">
                     {selected.photoUrls.map((url, idx) => (
-                      <a
-                        key={idx}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="aspect-square rounded border border-[#303741] overflow-hidden bg-[#080A0D]"
-                      >
-                        <SafeImage src={url} alt={`첨부 ${idx + 1}`} className="w-full h-full object-cover" />
-                      </a>
+                      <PrivateBuybackPhoto key={url + idx} value={url} index={idx}/>
                     ))}
                   </div>
                 </div>
@@ -702,6 +696,7 @@ export const BuybacksTab: React.FC = () => {
                     className="w-full px-3 py-2 text-xs bg-[#080A0D] border border-[#303741] rounded text-[#F3F4F6]"
                   />
                 </div>
+                <BuybackMargin key={selected.id} offer={offerPrice} onUseOffer={setOfferPrice} onMemo={value=>setAdminMemo(prev=>(prev ? prev+'\n'+value : value).slice(0,2000))}/>
                 <button
                   type="button"
                   disabled={saving}
@@ -1423,7 +1418,7 @@ const PLACEMENT_ORDER: SponsorPlacement[] = [
 
 const PLACEMENT_LABELS: Record<Sponsor['placement'], string> = {
   home_banner: '메인 스폰서 배너 (홈 상단)',
-  news_inline: '뉴스 · 추첨 내 인라인 광고',
+  news_inline: '기존 뉴스 광고 (협업 페이지에만 표시)',
   home_partners: '공식 파트너 로고 그리드 (홈 중단)',
   shop_banner: '스토어 상단 배너 (/shop)',
   drops_banner: '정가·추첨 페이지 배너 (/drops)',
@@ -1753,7 +1748,7 @@ export const SponsorsTab: React.FC = () => {
               className="min-h-[40px] px-3 text-xs bg-[#080A0D] border border-[#303741] rounded text-[#F3F4F6]"
             >
               <option value="home_banner">메인 스폰서 배너 (홈 상단)</option>
-              <option value="news_inline">뉴스 · 추첨 내 인라인 광고</option>
+              <option value="news_inline">기존 뉴스 광고 (협업 페이지에만 표시)</option>
               <option value="home_partners">공식 파트너 로고 그리드 (홈 중단)</option>
               <option value="shop_banner">스토어 상단 배너 (/shop)</option>
               <option value="drops_banner">정가·추첨 페이지 배너 (/drops)</option>

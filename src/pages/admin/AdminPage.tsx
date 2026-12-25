@@ -53,6 +53,7 @@ import {
 import { DropsTab } from './AdminDropsTab';
 import { AdminNewsInboxTab } from './AdminNewsInboxTab';
 import { AdminOripaTab } from './AdminOripaTab';
+import { FocusedDashboard } from './FocusedDashboard';
 
 const MENU_ITEMS: { id: AdminMenuId; label: string; icon: React.ReactNode }[] = [
   { id: 'dashboard', label: '1. 대시보드', icon: <LayoutDashboard size={15} /> },
@@ -77,6 +78,11 @@ const MENU_ITEMS: { id: AdminMenuId; label: string; icon: React.ReactNode }[] = 
   { id: 'oripa', label: '19. 오리파 / 라이브 관리', icon: <Youtube size={15} /> },
 ];
 
+const FOCUS_MENU_IDS: AdminMenuId[] = ['dashboard','buybacks','sponsors','analytics','brand','seo','backup','admins'];
+const FOCUS_LABELS: Partial<Record<AdminMenuId,string>> = {dashboard:'대시보드',buybacks:'카드 매입 관리',sponsors:'광고 · 협찬 관리',analytics:'운영 통계',brand:'브랜드 · 연락처',seo:'SEO / 공유 설정',backup:'백업 / 휴지통',admins:'관리자 설정'};
+const FOCUS_MENU = FOCUS_MENU_IDS.flatMap(id => MENU_ITEMS.filter(item=>item.id===id).map(item=>({...item,label:FOCUS_LABELS[id]||item.label})));
+const ARCHIVE_MENU = MENU_ITEMS.filter(item=>!FOCUS_MENU_IDS.includes(item.id));
+
 const AdminShell: React.FC = () => {
   const {
     user,
@@ -93,6 +99,9 @@ const AdminShell: React.FC = () => {
     quotaWarning,
   } = useAdmin();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [showArchive,setShowArchive]=useState(false);
+  const archiveOpen=showArchive||ARCHIVE_MENU.some(m=>m.id===activeMenu);
+  const visibleMenu=archiveOpen?[...FOCUS_MENU,...ARCHIVE_MENU]:FOCUS_MENU;
   const navigate = useNavigate();
 
   const handleMenuChange = (id: AdminMenuId) => {
@@ -110,7 +119,7 @@ const AdminShell: React.FC = () => {
   const renderContent = () => {
     switch (activeMenu) {
       case 'dashboard':
-        return <DashboardTab />;
+        return <FocusedDashboard />;
       case 'brand':
         return <BrandSettingsTab />;
       case 'theme':
@@ -150,7 +159,7 @@ const AdminShell: React.FC = () => {
       case 'oripa':
         return <AdminOripaTab />;
       default:
-        return <DashboardTab />;
+        return <FocusedDashboard />;
     }
   };
 
@@ -262,7 +271,8 @@ const AdminShell: React.FC = () => {
       <div className="flex-1 flex relative">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block w-64 shrink-0 border-r border-[#303741] bg-[#11151A] p-3 space-y-1">
-          {MENU_ITEMS.map((item) => {
+          <button onClick={()=>{if(archiveOpen){setShowArchive(false);if(ARCHIVE_MENU.some(m=>m.id===activeMenu))setActiveMenu("dashboard");}else setShowArchive(true);}} className="w-full text-left px-3 py-2 text-xs rounded border border-[#303741] text-[#C5CBD3]" aria-expanded={archiveOpen}>{archiveOpen?'이전 기능 메뉴 숨기기':'이전 기능 · 보관 메뉴 보기'}</button>
+          {visibleMenu.map((item) => {
             const active = activeMenu === item.id;
             return (
               <button
@@ -286,7 +296,8 @@ const AdminShell: React.FC = () => {
         {mobileNavOpen && (
           <div className="lg:hidden fixed inset-0 top-16 z-30 bg-[#080A0D]/80 flex">
             <aside className="w-64 h-full overflow-y-auto border-r border-[#303741] bg-[#11151A] p-3 space-y-1">
-              {MENU_ITEMS.map((item) => {
+              <button onClick={()=>{if(archiveOpen){setShowArchive(false);if(ARCHIVE_MENU.some(m=>m.id===activeMenu))setActiveMenu("dashboard");}else setShowArchive(true);}} className="w-full text-left px-3 py-2 text-xs rounded border border-[#303741] text-[#C5CBD3]" aria-expanded={archiveOpen}>{archiveOpen?'이전 기능 메뉴 숨기기':'이전 기능 · 보관 메뉴 보기'}</button>
+          {visibleMenu.map((item) => {
                 const active = activeMenu === item.id;
                 return (
                   <button

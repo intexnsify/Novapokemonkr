@@ -11,7 +11,7 @@ export const LegalPage: React.FC = () => {
   const { config } = useSite();
 
   const activeTab: LegalTab =
-    tab === 'terms' || tab === 'shipping' || tab === 'business' ? tab : 'privacy';
+    tab === 'shipping' ? 'terms' : tab === 'terms' || tab === 'business' ? tab : 'privacy';
 
   useEffect(() => {
     trackAnalyticsEvent('page_view', `/legal/${activeTab}`);
@@ -20,7 +20,6 @@ export const LegalPage: React.FC = () => {
   const tabs: { id: LegalTab; label: string }[] = [
     { id: 'privacy', label: '개인정보처리방침' },
     { id: 'terms', label: '이용 안내' },
-    { id: 'shipping', label: '배송·환불 안내' },
     { id: 'business', label: '사업자 정보' },
   ];
 
@@ -33,7 +32,7 @@ export const LegalPage: React.FC = () => {
     <>
       <SeoManager
         title={tabs.find((t) => t.id === activeTab)?.label || '운영 및 약관'}
-        description="NOVA 개인정보처리방침, 이용 안내, 배송·환불 안내 및 사업자 정보."
+        description="NOVA 매입 신청 개인정보 안내, 거래 및 협업 이용 안내와 사업자 정보."
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14 space-y-8">
@@ -65,7 +64,9 @@ export const LegalPage: React.FC = () => {
             <div className="space-y-4">
               <h2 className="text-lg font-semibold text-[#111827]">개인정보처리방침</h2>
               <p className="text-sm text-[#667085] leading-relaxed whitespace-pre-line">
-                {config.legal.privacyPolicy}
+                NOVA는 매입 신청 검토 및 견적 회신을 위해 연락처, 상품 정보와 첨부 사진을 수집합니다. 상품 사진과 거래 관련 설명은 견적 검토에 필요한 범위로만 제출해 주세요.
+              {'\n\n'}필수 항목: 회신 연락처, 매입 품목 및 수량, 사진이 없는 경우 상품명. 사진, 희망 가격, 상태와 추가 설명은 선택할 수 있습니다. 동의를 거부할 수 있으나 웹사이트를 통한 견적 신청은 제한됩니다.
+              {'\n\n'}신청 기록은 거래 검토 권한이 있는 관리자만 열람하도록 운영합니다. 열람·정정·삭제 요청 및 보관 기간 관련 문의는 {config.brand.email || biz.supportContact || '공식 Instagram'}으로 연락해 주세요. 관련 거래 기록의 보존이 필요한 경우 해당 범위 내에서 보관합니다.
               </p>
             </div>
           )}
@@ -74,16 +75,9 @@ export const LegalPage: React.FC = () => {
             <div className="space-y-4">
               <h2 className="text-lg font-semibold text-[#111827]">이용 안내</h2>
               <p className="text-sm text-[#667085] leading-relaxed whitespace-pre-line">
-                {config.legal.termsOfUse}
-              </p>
-            </div>
-          )}
-
-          {activeTab === 'shipping' && (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-[#111827]">배송·환불 안내</h2>
-              <p className="text-sm text-[#667085] leading-relaxed whitespace-pre-line">
-                {config.legal.shippingRefundPolicy}
+                NOVA 웹사이트는 카드 매입 견적 신청과 브랜드 광고·협업 문의를 제공하며, 온라인 상품 구매 또는 결제를 제공하지 않습니다.
+              {'\n\n'}매입 신청은 거래 확정이 아닙니다. 상품 상태, 수량 및 시장 가격을 검토한 뒤 제안 금액과 거래 방법을 안내합니다. 최종 거래 조건과 발송·정산 시점은 거래 당사자 간 확인 후 확정됩니다.
+              {'\n\n'}광고 및 협찬 콘텐츠는 구분하여 표시하며, 협업의 세부 내용과 비용은 개별 협의합니다.
               </p>
             </div>
           )}

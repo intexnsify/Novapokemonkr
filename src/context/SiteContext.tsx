@@ -96,7 +96,7 @@ function normalizeHeroSlides(rawSlides: HeroSlide[] | undefined, fallbackHeroIma
   return cleaned;
 }
 
-export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const SiteProvider: React.FC<{ children: React.ReactNode; focused?: boolean }> = ({ children, focused = false }) => {
   const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
   const [isConfigInitialized, setIsConfigInitialized] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -257,6 +257,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         )
       );
 
+      if (!focused) {
       unsubs.push(
         onSnapshot(
           query(collection(db, 'products'), where('visibilityState', '==', 'published')),
@@ -301,6 +302,8 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         )
       );
 
+      }
+
       unsubs.push(
         onSnapshot(
           query(collection(db, 'sponsors'), where('visibilityState', '==', 'published')),
@@ -312,6 +315,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         )
       );
 
+      if (!focused) {
       unsubs.push(
         onSnapshot(
           query(collection(db, 'reviews'), where('isApproved', '==', true)),
@@ -357,6 +361,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
           (err) => onListenerError(err, OperationType.LIST, 'retail_drops')
         )
       );
+      }
     }
 
     init();
@@ -364,7 +369,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
       active = false;
       unsubs.forEach((u) => u());
     };
-  }, [isPreviewDraft, isAdminVerified, retryTick]);
+  }, [isPreviewDraft, isAdminVerified, retryTick, focused]);
 
   // Apply font scale safely without letting legacy dark-mode Firestore theme values overwrite the light store canvas
   useEffect(() => {
@@ -444,7 +449,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [isConfigInitialized, rawEvents, config.eventsSettings]);
 
   const { sponsors, endedSponsors } = useMemo(() => {
-    const list: Sponsor[] = isConfigInitialized
+    const list: Sponsor[] = focused ? rawSponsors : isConfigInitialized
       ? rawSponsors.length > 0
         ? rawSponsors
         : (INITIAL_SPONSORS_SEED as Sponsor[])
@@ -466,7 +471,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     active.sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99));
     ended.sort((a, b) => (b.priority ?? 99) - (a.priority ?? 99));
     return { sponsors: active, endedSponsors: ended };
-  }, [isConfigInitialized, rawSponsors, sponsorMeta]);
+  }, [isConfigInitialized, rawSponsors, sponsorMeta, focused]);
 
   const reviews = useMemo(() => {
     const list: Review[] = isConfigInitialized ? rawReviews : (INITIAL_SAMPLE_REVIEWS as Review[]);
