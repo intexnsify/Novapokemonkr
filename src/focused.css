@@ -230,3 +230,41 @@
   .nova-form-actions { grid-template-columns:1fr; }
   .nova-photo-grid { grid-template-columns:repeat(2,1fr); }
 }
+
+/* Approved PSA reference gallery — examples, not NOVA inventory. */
+.nova-showcase { padding-block:42px 28px; }
+.nova-showcase-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+.nova-showcase .nova-showcase-head h1 { font-size:clamp(27px,3.4vw,42px); letter-spacing:-.055em; line-height:1.23; }
+.nova-showcase-head p { font-size:15px; line-height:1.65; color:#c2c8be; margin-top:8px; word-break:keep-all; }
+.nova-showcase-actions { display:flex; gap:8px; flex-shrink:0; }
+.nova-showcase-actions .nova-btn { min-height:48px; white-space:nowrap; font-size:13px; }
+.nova-showcase-cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:0; }
+.nova-showcase-card { min-width:0; padding:15px 12px 12px; border:1px solid #3c423c; border-radius:5px; background:#262927; display:flex; align-items:center; flex-direction:column; }
+.nova-showcase-card img { width:100%; height:auto; aspect-ratio:3/5; object-fit:contain; display:block; filter:drop-shadow(0 7px 8px rgba(0,0,0,.33)); }
+.nova-showcase-card-caption { width:100%; margin-top:13px; }
+.nova-showcase-card h2 { font-size:14px; line-height:1.45; font-weight:700; letter-spacing:-.035em; color:#f8f9f5; word-break:keep-all; }
+.nova-showcase-card p { color:#aab3a7; margin-top:5px; font-size:12px; line-height:1.4; }
+.nova-showcase-note { font-size:11px; line-height:1.6; margin-top:15px; color:#b8c0b4; word-break:keep-all; }
+.nova-showcase-sources { color:#b8c0b4; font-size:11px; margin-top:6px; line-height:1.6; }
+.nova-showcase-sources summary { cursor:pointer; width:fit-content; }
+.nova-showcase-sources ul { padding-left:18px; margin-top:6px; }
+.nova-showcase-sources a { color:#dbe6d4; text-decoration:underline; }
+.nova-category-image-psa { object-fit:contain; background:#262927; padding:8px; }
+@media(max-width:900px) {
+  .nova-showcase-head { align-items:flex-start; flex-direction:column; gap:14px; }
+  .nova-showcase-card { padding:10px 8px; }
+  .nova-showcase-card h2 { font-size:13px; }
+  .nova-showcase-card p { font-size:11px; }
+}
+@media(max-width:640px) {
+  .nova-showcase { padding-block:29px 23px; }
+  .nova-showcase-head { gap:15px; margin-bottom:19px; }
+  .nova-showcase .nova-showcase-head h1 { font-size:clamp(26px,7.2vw,35px); }
+  .nova-showcase-head p { font-size:13px; }
+  .nova-showcase-actions { width:100%; }
+  .nova-showcase-actions .nova-btn { flex:1; min-height:46px; padding-inline:10px; }
+  .nova-showcase-cards { display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:44%; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; gap:10px; padding-bottom:8px; scrollbar-width:thin; scrollbar-color:#7d8978 #303430; }
+  .nova-showcase-card { scroll-snap-align:start; padding:10px 8px; min-height:0; }
+  .nova-showcase-card-caption { margin-top:10px; }
+  .nova-showcase-note { margin-top:11px; }
+}
